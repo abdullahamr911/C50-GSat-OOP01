@@ -59,5 +59,80 @@ namespace C50_GSat_OOP01
 
         #endregion
 
+        #region part 2 :q2
+
+        public struct Shipment
+        {
+            private string TrackingCode;
+
+            private string Description;
+
+            private int Weight;
+
+            private decimal DeliveryFee;
+
+            public DeliveryAddress Destination;
+            private object get;
+
+            public string getTrackingCode()
+            {
+                return TrackingCode;
+            }
+            public string getDescription()
+            {
+                return Description;
+            }
+            public int getweight()
+            {
+                return Weight;
+            }
+            public decimal getDeliveryFee()
+            {
+                return DeliveryFee;
+            }
+
+            private void setTrackingCode(string trackingcode)
+            {
+                if (string.IsNullOrWhiteSpace(trackingcode))
+                {
+                    Console.WriteLine("Tracking code cannot be null or empty");
+                }
+                else
+                    TrackingCode = trackingcode;
+            }
+            public void setDescription(string description) {
+                if (string.IsNullOrWhiteSpace(description)) 
+                { 
+                    Console.WriteLine("Description cannot be null or empty");
+                }
+                else
+                    Description = description;
+            }
+            public void setWeight(int weight)
+            {
+                if (weight >0)
+                {
+                    Weight = weight;
+                }
+                else
+                    Console.WriteLine("Weight must be greater than zero");
+            }
+            private void setDeliveryFee(decimal deliveryfee)
+            {
+                if (deliveryfee > 0)
+                {
+                    DeliveryFee = deliveryfee;
+                }
+                else
+                    Console.WriteLine("Delivery fee must be greater than zero");
+            }
+
+            public decimal EstimatedCost
+            {
+                get { return DeliveryFee + (Weight * 5); }
+            }
+        }
+        #endregion
+
     }
 }
