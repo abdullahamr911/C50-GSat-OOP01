@@ -1,4 +1,6 @@
-﻿namespace C50_GSat_OOP01
+﻿using System.Security.Principal;
+
+namespace C50_GSat_OOP01
 {
     internal class Program
     {
@@ -11,6 +13,17 @@
             //b) What happens when a Customer variable is copied into another variable and one variable modifies the object
             //Because customer is a reference type, when a customer variable is copied into another variable, both variables point to the same object in memory and the changes will be affected on both
             #endregion
+
+            #region question 2
+            //a) Identify at least three problems with this design from an encapsulation perspective.
+            //1. The fields are publiC which can be accessed directly from outside the class
+            //2. There are no properties or methods to control access to the fields, which means that there is no way to validate getter or setter on the values.
+            //3. The class does not provide any methods to perform operations on the data
+
+            //b) How can private fields and public properties improve this design?
+            //Private fields prevent direct access from outside the class. Public properties allowing for validation to be implemented when getting or setting the values.
+            #endregion
         }
+
     }
 }
