@@ -1,4 +1,5 @@
-﻿using System.Security.Principal;
+﻿using System.Security.Cryptography.X509Certificates;
+using System.Security.Principal;
 
 namespace C50_GSat_OOP01
 {
@@ -23,7 +24,40 @@ namespace C50_GSat_OOP01
             //b) How can private fields and public properties improve this design?
             //Private fields prevent direct access from outside the class. Public properties allowing for validation to be implemented when getting or setting the values.
             #endregion
+
+            DeliveryAddress address1 =new DeliveryAddress("Cairo", "Maadi", 15);
+            DeliveryAddress address2 = address1;
+
+         
+            address2.city = "Giza";
+            address2.street = "October";
+            address2.BuildingNumber = 20;
+
+            Console.WriteLine(address1.GetFullAddress());
+            Console.WriteLine(address2.GetFullAddress());
+
         }
+        #region part 2:q1
+        public struct DeliveryAddress
+        {
+            public String city;
+            public String street;
+            public int BuildingNumber;
+            
+            public DeliveryAddress(String City,String Street,int buildingNumber)
+            {
+                city = City;
+                street = Street;
+                BuildingNumber = buildingNumber;
+            }
+            public string GetFullAddress()
+            {
+                return $"{street} {BuildingNumber}, {city}";
+            }
+
+        }
+
+        #endregion
 
     }
 }
