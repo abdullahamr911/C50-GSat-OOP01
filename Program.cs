@@ -1,5 +1,6 @@
 ﻿using System.Security.Cryptography.X509Certificates;
 using System.Security.Principal;
+using static C50_GSat_OOP01.Program.Shipment;
 
 namespace C50_GSat_OOP01
 {
@@ -25,6 +26,8 @@ namespace C50_GSat_OOP01
             //Private fields prevent direct access from outside the class. Public properties allowing for validation to be implemented when getting or setting the values.
             #endregion
 
+            #region deliveryadress
+
             DeliveryAddress address1 =new DeliveryAddress("Cairo", "Maadi", 15);
             DeliveryAddress address2 = address1;
 
@@ -35,7 +38,74 @@ namespace C50_GSat_OOP01
 
             Console.WriteLine(address1.GetFullAddress());
             Console.WriteLine(address2.GetFullAddress());
+            #endregion
 
+            #region building in main
+
+            
+            DeliveryCenter center = new DeliveryCenter();
+
+ 
+            for (int i = 0; i < 3; i++)
+            {
+                Console.WriteLine($"Enter data for Shipment {i + 1}");
+
+                Console.Write("Tracking Code: ");
+                string code = Console.ReadLine();
+
+                Console.Write("Description: ");
+                string description = Console.ReadLine();
+
+                Console.Write("Weight: ");
+                int weight = int.Parse(Console.ReadLine());
+
+                Console.Write("Delivery Fee: ");
+                decimal fee = decimal.Parse(Console.ReadLine());
+
+                Shipment shipment = new Shipment();
+
+                shipment.setDescription(description);
+                shipment.setWeight(weight);
+
+                if (center.AddShipment(shipment))
+                    Console.WriteLine("Shipment added");
+                else
+                    Console.WriteLine("Delivery Center is full");
+            }
+
+            Console.WriteLine("All Shipments:");
+
+            for (int i = 0; i < 3; i++)
+            {
+                Shipment s = center[i];
+
+                Console.WriteLine($"Shipment {i + 1}");
+                Console.WriteLine($"Tracking Code: {s.getTrackingCode()}");
+                Console.WriteLine($"Description: {s.getDescription()}");
+                Console.WriteLine($"Weight: {s.getweight()}");
+                Console.WriteLine($"Delivery Fee: {s.getDeliveryFee()}");
+                Console.WriteLine($"Estimated Cost: {s.EstimatedCost}");
+            }
+
+            Console.WriteLine("Enter tracking code to search: ");
+            string searchCode = Console.ReadLine();
+
+            Shipment found = center[searchCode];
+
+            if (!string.IsNullOrEmpty(found.getTrackingCode()))
+            {
+                Console.WriteLine("\nShipment Found!");
+                Console.WriteLine($"Tracking Code: {found.getTrackingCode()}");
+                Console.WriteLine($"Description: {found.getDescription()}");
+                Console.WriteLine($"Weight: {found.getweight()}");
+                Console.WriteLine($"Delivery Fee: {found.getDeliveryFee()}");
+                Console.WriteLine($"Estimated Cost: {found.EstimatedCost}");
+            }
+            else
+            {
+                Console.WriteLine("Shipment not found.");
+            }
+            #endregion
         }
         #region part 2:q1
         public struct DeliveryAddress
@@ -59,7 +129,7 @@ namespace C50_GSat_OOP01
 
         #endregion
 
-        #region part 2 :q2
+            #region part 2 :q2
 
         public struct Shipment
         {
